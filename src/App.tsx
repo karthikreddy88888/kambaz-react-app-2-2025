@@ -12,7 +12,7 @@ function App() {
 
     <div>
       <div style={{ marginLeft: '160px', padding: '20px' }}>
-      { <h1>Karthik L Sect-01</h1> }
+      { <h1>Karthik L Sec 01</h1> }
       </div>
       <Routes>
          <Route path="/" element={<Navigate to="/Kambaz" />} />

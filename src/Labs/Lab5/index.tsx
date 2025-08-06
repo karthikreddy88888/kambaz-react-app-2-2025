@@ -13,6 +13,10 @@ export default function Lab5() {
     <Container>
     <div id="wd-lab5">
       <h2>Lab 5</h2>
+       <a href={`${REMOTE_SERVER}/lab5/welcome`}          
+           className="list-group-item">
+           Welcome!!
+        </a><hr/>
       <EnvironmentVariables />
       <PathParameters />
       <QueryParameters />
@@ -22,10 +26,7 @@ export default function Lab5() {
       <WorkingWithObjectsAsynchronously />
       <WorkingWithArraysAsynchronously />
       <div className="list-group">
-        <a href={`${REMOTE_SERVER}/lab5/welcome`}          
-           className="list-group-item">
-           Welcome
-        </a>
+       
       </div><hr/>
     </div>
     </Container>

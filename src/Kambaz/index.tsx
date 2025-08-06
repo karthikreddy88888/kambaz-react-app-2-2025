@@ -8,7 +8,7 @@ import * as db from "./Database";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import ProtectedRoute from "./Account/ProtectedRoute";
-import Session from "./Account/Session";
+// import Session from "./Account/Session";
 
 export default function Kambaz() {  
    const [courses, setCourses] = useState<any[]>(db.courses);
@@ -35,7 +35,7 @@ export default function Kambaz() {
   };
 
   return (
-    <Session>
+    
     
     
     <div>
@@ -65,7 +65,7 @@ export default function Kambaz() {
     </div>
       
     </div>
-    </Session>
+    
     
     
   );
