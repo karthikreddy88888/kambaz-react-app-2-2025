@@ -17,7 +17,7 @@ export const updateUser = async (user: any) => {
 };
 
 
-export function User(profile: any) {
+export function User() {
   throw new Error("Function not implemented.");
 }
 export const profile = async () => {
