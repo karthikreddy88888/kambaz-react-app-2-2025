@@ -1,96 +1,95 @@
+import { addModule, editModule, updateModule, deleteModule }
+  from "./reducer";
+import { FormControl, ListGroup } from "react-bootstrap";
+import ModulesControls from "./ModulesControls";
+import ModuleControlButtons from "./ModuleControlButtons";
+import LessonControlButtons from "./LessonControlButtons";
+import { useParams } from "react-router";
+import { BsGripVertical } from "react-icons/bs";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+ 
+
+
 export default function Modules() {
+    const { cid } = useParams();
+    // const [modules, setModules] = useState<any[]>(db.modules);
+    const [moduleName, setModuleName] = useState("");
+  //   const addModule = () => {
+  //   setModules([ ...modules, { _id: uuidv4(), name: moduleName, course: cid, lessons: [] } ]);
+  //   setModuleName("");
+  // };
+  // const deleteModule = (moduleId: string) => {
+  //   setModules(modules.filter((m) => m._id !== moduleId));
+  // };
+  //  const editModule = (moduleId: string) => {
+  //   setModules(modules.map((m) => (m._id === moduleId ? { ...m, editing: true } : m)));
+  // };
+  // const updateModule = (module: any) => {
+  //   setModules(modules.map((m) => (m._id === module._id ? module : m)));
+  // };
+  const { modules } = useSelector((state: any) => state.modulesReducer);
+  const dispatch = useDispatch();
+
+
+
+  
+
   return (
     <div>
-      <div>
-        <button>Collapse All</button>
-        <button>View Progress</button>
-        <select defaultValue="publish">
-          <option disabled value="publish">Publish All</option>
-          <option value="publish_all">Publish All</option>
-          <option value="unpublish_all">Unpublish All</option>
-        </select>
-        <button>+ Module</button>
-      </div>
-
-      <ul id="wd-modules">
-        <li className="wd-module">
-          <div className="wd-title">Week 1</div>
-          <ul className="wd-lessons">
-            <li className="wd-lesson">
-              <span className="wd-title">Lecture 1 - Course Introduction, Syllabus, Agenda</span>
-              <ul className="wd-content">
-                <li><strong>LEARNING OBJECTIVES</strong>
-                  <ul>
-                    <li>Introduction to the course</li>
-                    <li>Learn what is Web Development</li>
-                  </ul>
-                </li>
-                <li><strong>READING</strong>
-                  <ul>
-                    <li>Full Stack Developer - Chapter 1 - Introduction</li>
-                    <li>Full Stack Developer - Chapter 2 - Creating Us</li>
-                  </ul>
-                </li>
-                <li><strong>SLIDES</strong>
-                  <ul>
-                    <li>Introduction to Web Development</li>
-                    <li>Creating an HTTP server with Node.js</li>
-                    <li>Creating a React Application</li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-
-            <li className="wd-lesson">
-              <span className="wd-title">Lecture 2 - Formatting User Interfaces with HTML</span>
-              <ul className="wd-content">
-                <li><strong>LEARNING OBJECTIVES</strong>
-                  <ul>
-                    <li>Learn how to create user interfaces with HTML</li>
-                    <li>Deploy the assignment to Netlify</li>
-                  </ul>
-                </li>
-                <li><strong>SLIDES</strong>
-                  <ul>
-                    <li>Introduction to HTML and the DOM</li>
-                    <li>Formatting Web content with Headings</li>
-                    <li>Formatting content with Lists and Tables</li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-
-        <li className="wd-module">
-          <div className="wd-title">Week 2</div>
-          <ul className="wd-lessons">
-            <li className="wd-lesson">
-              <span className="wd-title">Lecture 3 - Styling User Interfaces with CSS</span>
-              <ul className="wd-content">
-                <li><strong>LEARNING OBJECTIVES</strong>
-                  <ul>
-                    <li>Understand the basics of CSS</li>
-                    <li>Apply styles to HTML elements</li>
-                    <li>Use classes and IDs for styling</li>
-                  </ul>
-                </li>
-                <li><strong>SLIDES</strong>
-                  <ul>
-                    <li>Introduction to CSS</li>
-                    <li>Selectors, Properties, and Values</li>
-                    <li>CSS Box Model</li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-
-        <li className="wd-module">
-          <div className="wd-title">Week 3</div>
-        </li>
-      </ul>
-    </div>
-  );
+      
+        <ModulesControls setModuleName={setModuleName} moduleName={moduleName} addModule={() => {
+          dispatch(addModule({ name: moduleName, course: cid }));
+          setModuleName("");
+        }} />
+ 
+        <br /><br /><br /><br />
+      
+      
+ 
+  
+  <ListGroup className="rounded-0" id="wd-modules">
+{modules
+          .filter((module: any) => module.course === cid)
+          .map((module: any) => (
+          <ListGroup.Item className="wd-module p-0 mb-5 fs-5 border-gray">
+            <div className="wd-title p-3 ps-2 bg-secondary">
+              <BsGripVertical className="me-2 fs-3" /> 
+              {!module.editing && module.name} 
+              { module.editing && (
+               <FormControl className="w-50 d-inline-block"
+               onChange={(e) => dispatch(
+                        updateModule({ ...module, name: e.target.value })
+                      )
 }
+               onKeyDown={(e) => {
+                 if (e.key === "Enter") {
+                   dispatch(updateModule({ ...module, editing: false }))
+                 }
+               }}
+               defaultValue={module.name}/>
+      )}<ModuleControlButtons moduleId={module._id}
+         deleteModule={(moduleId) => {
+                    dispatch(deleteModule(moduleId));
+                  }}
+ editModule={(moduleId) => dispatch(editModule(moduleId))} />
+            </div>
+            {module.lessons && (
+              <ListGroup className="wd-lessons rounded-0">
+                {module.lessons.map((lesson: any) => (
+                  <ListGroup.Item className="wd-lesson p-3 ps-1">
+                    <BsGripVertical className="me-2 fs-3" /> {lesson.name} <LessonControlButtons />
+                  </ListGroup.Item>
+                ))}</ListGroup>)}</ListGroup.Item>))}
+
+    
+  
+      </ListGroup>
+     
+</div>
+
+
+
+    
+  );}
+
